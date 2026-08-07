@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20. Basic links (English) — Grab All Files test</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><h1>20. Basic links (English)</h1><p>English-labelled twin of <code>01-basic.html</code>, for product screenshots</p></header>
+  <nav class="top"><a href="../index.html">&larr; Top</a></nav>
+
+  <div class="note">
+    <strong>Why this page exists:</strong> it mirrors <code>01-basic.html</code> exactly — same files, same
+    attributes, same expected count — but every link label is in English. The detection fixtures are
+    Japanese-labelled, which is correct for QA but reads as a defect in an English screenshot: the
+    extension's TITLE column shows the page's own link text, so an English UI ended up listing
+    <em>Word 文書 (.docx)</em>. Screenshots for non-Japanese locales use this page instead.
+    Keep the two in sync: if <code>01-basic.html</code> gains or loses a link, change this one too.
+  </div>
+
+  <div class="note">
+    <strong>Expected detections:</strong> 18 unique files, the same set as <code>01-basic.html</code>.
+  </div>
+
+  <h2>Documents</h2>
+  <ul class="files">
+    <li><a href="../files/sample.pdf">Annual report (PDF)</a></li>
+    <li><a href="../files/sample-1.pdf" download>Product brochure (PDF, download attribute)</a></li>
+    <li><a href="../files/sample-2.pdf" type="application/pdf">Terms of service (PDF, type attribute)</a></li>
+    <li><a href="../files/sample.docx">Meeting minutes (Word)</a></li>
+    <li><a href="../files/sample.xlsx">Budget worksheet (Excel)</a></li>
+    <li><a href="../files/sample.pptx">Onboarding deck (PowerPoint)</a></li>
+  </ul>
+
+  <h2>Images</h2>
+  <ul class="files">
+    <li><a href="../files/sample.png">Diagram (PNG)</a></li>
+    <li><a href="../files/sample.jpg">Product photo (JPEG)</a></li>
+    <li><a href="../files/sample.gif">Animated preview (GIF)</a></li>
+    <li><a href="../files/sample.webp">Hero image (WebP)</a></li>
+    <li><a href="../files/sample.svg">Logo (SVG)</a></li>
+  </ul>
+
+  <h2>Data &amp; archives</h2>
+  <ul class="files">
+    <li><a href="../files/sample.csv">Sales export (CSV)</a></li>
+    <li><a href="../files/sample.json">API response (JSON)</a></li>
+    <li><a href="../files/sample.txt">Release notes (plain text)</a></li>
+    <li><a href="../files/sample.zip">Press kit (ZIP)</a></li>
+  </ul>
+</div>
+</body>
+</html>

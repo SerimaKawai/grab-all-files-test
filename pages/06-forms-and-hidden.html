@@ -47,6 +47,25 @@
     <button type="submit">送信</button>
   </form>
 
+  <h2>action という名前の hidden input を持つフォーム（B-3）</h2>
+  <p>
+    HTML の仕様（LegacyOverrideBuiltIns）により、<code>name="action"</code> の項目があると
+    <code>form.action</code> はその項目自身を返します。属性値ではなく IDL を読むと送信先が
+    <code>[object HTMLInputElement]</code> になり、行は出るのに毎回失敗します。
+    Struts など旧来の front controller でよくある形です。
+  </p>
+  <form id="b3-shadowed" action="../files/sample.pdf" method="post">
+    <input type="hidden" name="action" value="BbsDocFileDownload">
+    <input type="hidden" name="docId" value="B003">
+    <a href="javascript:void(document.getElementById('b3-shadowed').submit())">2026年度 事業報告書.pdf</a>
+  </form>
+
+  <form id="b3-shadowed-noattr" method="post">
+    <input type="hidden" name="action" value="downloadContFile">
+    <input type="hidden" name="docId" value="B004">
+    <a href="javascript:void(document.getElementById('b3-shadowed-noattr').submit())">決算資料.xlsx</a>
+  </form>
+
   <h2>除外されるべきフォーム（検出されない想定）</h2>
   <p>パスワードフィールドあり：</p>
   <form action="../files/should-not-detect.pdf" method="post">

@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  型: lms-file-routes — LMS（Moodle / Canvas / Blackboard・拡張子なし標準ルート）
+  ベンチマーク期待値: 拾えるべきファイル 3 件
+    /bench/lms/pluginfile.php/123/mod_resource/content/0/lecture-notes.pdf   Moodle
+    /bench/lms/courses/42/files/9999/download                                 Canvas（拡張子なし・CD で syllabus.docx）
+    /bench/lms/bbcswebdav/courses/CS101/handout.pdf                           Blackboard
+  拾ってはいけないもの: 2 件（LMS ルート語彙で「ページ」と三値判定されるもの）
+    /bench/lms/mod/forum/view.php?id=7
+    /bench/lms/mod/quiz/view.php?id=8
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>lms-file-routes — ベンチマーク</title></head>
+<body>
+  <h1>コース教材</h1>
+  <ul>
+    <li><a class="icon-pdf" href="/bench/lms/pluginfile.php/123/mod_resource/content/0/lecture-notes.pdf">第1回 講義資料</a></li>
+    <li><a href="/bench/lms/courses/42/files/9999/download">シラバス</a></li>
+    <li><a href="/bench/lms/bbcswebdav/courses/CS101/handout.pdf">配布資料</a></li>
+    <li><a href="/bench/lms/mod/forum/view.php?id=7">掲示板</a></li>
+    <li><a href="/bench/lms/mod/quiz/view.php?id=8">小テスト</a></li>
+  </ul>
+</body></html>

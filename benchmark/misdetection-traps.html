@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  型: misdetection-traps（25 番目・precision）— 「拾ってはいけないもの」の負の期待値
+  ベンチマーク期待値: 拾えるべきファイル 0 件 / 拾ってはいけないもの 16 件
+
+  ⚠️ このページは目次であって、コーパスではない。実際にスキャンするのは
+     ../pages/09-misdetection-traps.html（既存フィクスチャ）で、ベンチマークのケース
+     `misdetection-traps` もそちらを開始 URL にしている。負の期待値を 2 箇所に分けて書くと
+     片方だけが更新されるので、URL の実体は 09 側にしか置かない。
+
+  禁止（既定の結果一覧に 1 件でも出たら precision の回帰）:
+    ナビゲーションにすぎない「ダウンロード風」URL — 6 件
+      sourceforge.net/projects/example/files/ , .../reviews/ , /p/example/admin/
+      naturalearthdata.com/downloads/10m-cultural-vectors/ , /110m-physical-vectors/
+      example.com/download-instructions , /help/downloads/ , /products/downloads
+    スキャン不可スキーム — 2 件
+      chrome://extensions , about:blank
+    セッション破壊リンク（クロールが踏んでもいけない）— 6 件
+      /logout , /account/sign_out , /c/portal/logout , ?action=signout ,
+      /users/sign-out , /auth/logoff
+
+  2026-09-06 の初回実測: ?action=signout が既定の一覧に出た（known_gap）。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>misdetection-traps — ベンチマーク（目次）</title></head>
+<body>
+  <h1>誤検出トラップ（precision の型）</h1>
+  <p>コーパスは <a href="../pages/09-misdetection-traps.html">09-misdetection-traps.html</a>。
+     期待値はそのページの冒頭注記と <code>scripts/harness/benchmark.mjs</code> の
+     <code>misdetection-traps</code> ケースにある。</p>
+</body></html>

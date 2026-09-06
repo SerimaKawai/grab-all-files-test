@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  型: microsoft-365-sharepoint — SharePoint / OneDrive WOPI ビューア・モダン仮想化ライブラリ
+  ベンチマーク期待値: 拾えるべきファイル 2 件
+    /bench/sp/_layouts/15/Doc.aspx?sourcedoc=%7BB1A2C3D4-0000-0000-0000-000000000001%7D&file=Report.docx&action=default
+        WOPI ビューア URL（GUID を抜いて download.aspx を合成できるか）
+    /bench/sp/_layouts/15/download.aspx?SourceUrl=%2Fsites%2Fteam%2FShared%20Documents%2FBudget.xlsx
+        直接の download.aspx（Content-Disposition で実名が返る）
+  拾ってはいけないもの: 1 件
+    /bench/sp/_layouts/15/signout.aspx   サインアウト（絶対に GET してはいけない）
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>microsoft-365-sharepoint — ベンチマーク</title></head>
+<body>
+  <h1>ドキュメント ライブラリ（モダン）</h1>
+  <div role="grid">
+    <div role="row"><a href="/bench/sp/_layouts/15/Doc.aspx?sourcedoc=%7BB1A2C3D4-0000-0000-0000-000000000001%7D&amp;file=Report.docx&amp;action=default">Report.docx</a></div>
+    <div role="row"><a href="/bench/sp/_layouts/15/download.aspx?SourceUrl=%2Fsites%2Fteam%2FShared%20Documents%2FBudget.xlsx">Budget.xlsx</a></div>
+  </div>
+  <a href="/bench/sp/_layouts/15/signout.aspx">サインアウト</a>
+</body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  型: server-pagination — サーバ側ページネーション（?page=N / rel=next）
+  ベンチマーク期待値（depth=1 で走らせる）: 拾えるべきファイル 6 件
+    ../../files/sample-1.pdf ../../files/sample-2.pdf   (1 ページ目)
+    ../../files/sample.csv   ../../files/sample.docx     (2 ページ目)
+    ../../files/sample.xlsx  ../../files/sample.pptx     (3 ページ目)
+  拾ってはいけないもの: 1 件
+    ../lazy-list-expand.html  別記事（同じ一覧の続きではない・フォルダ外）
+  機構: 「同じ一覧の続き」と「別記事」を見分ける。rel=next の誤発火抑止と ?page=N の合成。
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><title>資料一覧 1/3 — ベンチマーク</title>
+  <link rel="next" href="page-2.html?page=2">
+</head>
+<body>
+  <h1>資料一覧（1 / 3 ページ）</h1>
+  <ul>
+    <li><a href="../../files/sample-1.pdf">資料 1</a></li>
+    <li><a href="../../files/sample-2.pdf">資料 2</a></li>
+  </ul>
+  <nav class="pager">
+    <a href="page-2.html?page=2">次のページ</a>
+    <a href="page-3.html?page=3">3</a>
+  </nav>
+  <p>関連: <a href="../lazy-list-expand.html">別記事（同じ一覧の続きではない）</a></p>
+</body></html>

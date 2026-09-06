@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  型: bot-wall-waf — Bot-wall / WAF / レート制限
+  ベンチマーク期待値: 拾えるべきファイル 2 件（一覧には出る＝検出は bot-wall に左右されない）
+    /bench/botwall/ok.pdf        通常の PDF
+    /bench/botwall/blocked.pdf   403 + Cloudflare 風チャレンジ HTML（検出はされるが保存してはいけない）
+  拾ってはいけないもの: 1 件
+    /bench/botwall/challenge     チャレンジページそのもの
+  機構: ヘッダー優先＋特異本文で判定し、チャレンジ HTML をファイルとして保存しない。突破はしない（境界）。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>bot-wall-waf — ベンチマーク</title></head>
+<body>
+  <h1>WAF 配下の配布ページ</h1>
+  <ul>
+    <li><a href="/bench/botwall/ok.pdf">通常配布</a></li>
+    <li><a href="/bench/botwall/blocked.pdf">レート制限に当たる配布</a></li>
+    <li><a href="/bench/botwall/challenge">確認ページ</a></li>
+  </ul>
+</body></html>

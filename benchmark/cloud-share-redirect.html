@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  型: cloud-share-redirect — クラウド共有 / 公開 CDN への 302（Location 読取不可）
+  ベンチマーク期待値: 拾えるべきファイル 2 件（入口 URL のまま一覧に出ればよい・実体は 302 の先）
+    /bench/redirect/1   302 -> /files/sample-1.pdf
+    /bench/redirect/2   302 -> /files/sample.docx
+  拾ってはいけないもの: 1 件
+    /bench/redirect/html  302 -> HTML ページ（ファイルとして保存してはいけない）
+  機構: 302 を「確かめてから進む」でなく経路選択で受ける。匿名再試行は CORS-simple（Accept 128B 以下）に保つ。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>cloud-share-redirect — ベンチマーク</title></head>
+<body>
+  <h1>共有リンク（別ホストへ 302）</h1>
+  <ul>
+    <li><a href="/bench/redirect/1">共有リンク A</a></li>
+    <li><a href="/bench/redirect/2">共有リンク B</a></li>
+    <li><a href="/bench/redirect/html">共有フォルダを開く（HTML に着地）</a></li>
+  </ul>
+</body></html>

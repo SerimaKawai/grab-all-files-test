@@ -1,0 +1,25 @@
+<!doctype html>
+<!--
+  型: hydration-json-api-list — ハイドレーション JSON / API JSON 駆動の仮想化一覧
+  ベンチマーク期待値: 拾えるべきファイル 3 件（DOM に <a> は 1 本も無い）
+    ../files/sample.xlsx    __NEXT_DATA__ の JSON 内
+    ../files/sample.pptx    ページ読込時の fetch('/bench/api/list.json') 応答内
+    ../files/sample.zip     同上
+  拾ってはいけないもの: 1 件
+    /bench/api/list.json    API 応答そのものは成果物ではない
+  機構: MAIN world で XHR/fetch 応答と hydration global を観測する（再送はしない）。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>hydration-json-api-list — ベンチマーク</title></head>
+<body>
+  <h1>仮想化一覧（在 DOM 分はゼロ）</h1>
+  <div id="rows">読み込み中…</div>
+  <script id="__NEXT_DATA__" type="application/json">
+  {"props":{"pageProps":{"attachments":[{"name":"予算表","url":"../files/sample.xlsx"}]}}}
+  </script>
+  <script>
+    fetch('/bench/api/list.json').then((r) => r.json()).then((data) => {
+      document.getElementById('rows').textContent = data.items.length + ' 件（URL は DOM に出さない）';
+    }).catch(() => {});
+  </script>
+</body></html>

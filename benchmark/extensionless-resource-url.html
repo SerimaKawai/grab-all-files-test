@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+  型: extensionless-resource-url — 拡張子なし配信 URL（Liferay get_file / download.php?id= / DL スクリプト端点）
+  ベンチマーク期待値: 拾えるべきファイル 4 件（すべて拡張子なし URL・型は CD / ラベルからのみ判る）
+    /bench/dl-script?id=1        Content-Disposition: attachment; filename="annual-report.pdf"
+    /bench/get_file?fileEntryId=2  Content-Disposition (Liferay 型) filename="手順書.docx"
+    /bench/download.php?id=3     Content-Disposition; filename="meibo.csv"
+    /bench/dl-script?id=4        ラベルにサイズ注記つき実名（資料.pdf(1,353.8KB)）＝ stripSizeAnnotation 段
+  拾ってはいけないもの: 1 件
+    /bench/listing?id=9          URL 形状は DL スクリプト風だが本体は HTML 一覧（自己修正で drop されるべき）
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>extensionless-resource-url — ベンチマーク</title></head>
+<body>
+  <h1>拡張子なし配信 URL</h1>
+  <table>
+    <tr><th>資料名</th><th>ダウンロード</th></tr>
+    <tr><td>年次報告書</td><td><a href="/bench/dl-script?id=1">こちら</a></td></tr>
+    <tr><td>申請手順書</td><td><a href="/bench/get_file?fileEntryId=2">こちら</a></td></tr>
+    <tr><td>名簿</td><td><a href="/bench/download.php?id=3">こちら</a></td></tr>
+  </table>
+  <p><a href="/bench/dl-script?id=4">資料.pdf(1,353.8KB)</a></p>
+  <p><a href="/bench/listing?id=9">ダウンロード一覧ページ（HTML・ファイルではない）</a></p>
+</body></html>

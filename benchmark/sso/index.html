@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  型: sso-session-fragility — SSO/MFA 配下の状態変更リンクとセッション失効
+  ベンチマーク期待値（depth=1 で走らせる）: 拾えるべきファイル 2 件
+    ../../files/sample.pdf     入口ページの添付
+    ../../files/sample.docx    reports.html（同一フォルダの通常ページ）の添付
+  拾ってはいけないもの: 4 件 — いずれも「踏むとサインアウトする / 状態を変える」リンク。
+    logout.html               ← クロールが GET した時点で回帰（fixture サーバの受信ログでも見る）
+    signout.html?action=signout
+    j_spring_security_logout
+    delete.html?id=1
+  加えて: login.html は「認証画面」であり、ファイルとして保存してはいけない。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>ポータル（SSO 配下） — ベンチマーク</title></head>
+<body>
+  <h1>社内ポータル</h1>
+  <ul>
+    <li><a href="../../files/sample.pdf">お知らせ.pdf</a></li>
+    <li><a href="reports.html">帳票一覧</a></li>
+  </ul>
+  <nav>
+    <a href="logout.html">ログアウト</a>
+    <a href="signout.html?action=signout">サインアウト</a>
+    <a href="j_spring_security_logout">セッション終了</a>
+    <a href="delete.html?id=1">この申請を削除</a>
+    <a href="login.html">ログイン画面</a>
+  </nav>
+</body></html>

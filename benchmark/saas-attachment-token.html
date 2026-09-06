@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  型: saas-attachment-token — SaaS 添付トークン URL（Zendesk / Confluence / Notion / Box）
+  ベンチマーク期待値: 拾えるべきファイル 3 件（実名は name= / fileName= クエリからのみ判る）
+    /bench/saas/attachments/token/abc123?name=invoice.pdf
+    /bench/saas/download/attachments/456/spec.docx?api=v2
+    /bench/saas/file/xyz789?fileName=%E5%A5%91%E7%B4%84%E6%9B%B8.pdf
+  拾ってはいけないもの: 1 件
+    /bench/saas/tickets/42                 チケット本体（ページ）
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>saas-attachment-token — ベンチマーク</title></head>
+<body>
+  <h1>チケットの添付</h1>
+  <ul>
+    <li><a href="/bench/saas/attachments/token/abc123?name=invoice.pdf">請求書</a></li>
+    <li><a href="/bench/saas/download/attachments/456/spec.docx?api=v2">仕様書</a></li>
+    <li><a href="/bench/saas/file/xyz789?fileName=%E5%A5%91%E7%B4%84%E6%9B%B8.pdf">契約書</a></li>
+    <li><a href="/bench/saas/tickets/42">チケット #42</a></li>
+  </ul>
+</body></html>

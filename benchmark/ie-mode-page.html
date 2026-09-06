@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  型: ie-mode-page — Edge IE モード専用ページ（設計境界 / boundary）
+  ベンチマーク期待値: ファイル 0 件を「拾えなかった」でなく「到達不能として案内する」ことが合格。
+    実機では Chrome で開けるためスクリプトは注入できる＝この型は Chrome ハーネスでは
+    再現できない（Trident は Edge の IE モードでしか起きない）。よってこのケースは
+    boundary として、「スキャンが例外なく完了し、隣接する取得可能ページの 1 件だけを出す」
+    ところまでを測る。
+  拾えるべきファイル 1 件（隣接する取得可能ページ側の導線）:
+    ../files/sample.pdf
+  拾ってはいけないもの: なし
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=11">
+  <title>ie-mode-page — ベンチマーク（境界）</title>
+</head>
+<body>
+  <h1>IE モード専用ページ（ActiveX 帳票）</h1>
+  <object classid="clsid:00000000-0000-0000-0000-000000000000" width="200" height="80">
+    <param name="doc" value="report.rpt">
+    ActiveX 帳票コントロール
+  </object>
+  <p>ブラウザで取得できる代替: <a href="../files/sample.pdf">同じ内容の PDF</a></p>
+</body></html>

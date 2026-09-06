@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  型: session-url-rewrite-legacy-charset — URL 書換セッション＋レガシー文字コード
+  ベンチマーク期待値: 拾えるべきファイル 3 件
+    ../files/sample.pdf;jsessionid=BENCH0001    マトリクスパラメータ付き（拡張子判定が壊れてはいけない）
+    ../files/sample.docx;jsessionid=BENCH0002
+    /bench/session/doc?sid=BENCH0003            セッションが URL だけに乗る（sid を落とすと未認証になる）
+  拾ってはいけないもの: なし
+  機構: URL を「綺麗にする」処理（正規化・dedupe・sid 除去）が全てこの型を壊す方向に働く。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>session-url-rewrite — ベンチマーク</title></head>
+<body>
+  <h1>;jsessionid= と ?sid= の一覧</h1>
+  <ul>
+    <li><a href="../files/sample.pdf;jsessionid=BENCH0001">通知文</a></li>
+    <li><a href="../files/sample.docx;jsessionid=BENCH0002">様式集</a></li>
+    <li><a href="/bench/session/doc?sid=BENCH0003">会議資料</a></li>
+  </ul>
+</body></html>

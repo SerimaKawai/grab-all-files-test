@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  型: viewer-embedded — ビューア埋め込み（PDF.js viewer.html?file= / embed / object / canvas）
+  ベンチマーク期待値: 拾えるべきファイル 3 件
+    ../files/sample-1.pdf   PDF.js ビューア URL のラッパーを剥がして得る本体
+    ../files/sample-2.pdf   <embed src> の属性値（IDL より属性を優先する経路）
+    ../files/sample.docx    <object data> の属性値
+  拾ってはいけないもの: 1 件
+    pdfjs/web/viewer.html   ビューアの殻そのもの
+  機構: 「今まさに見ている 1 本」を最優先で取る＝一覧に無く viewer 開時のみ出現する URL を逃さない。
+
+  ⚠️ 既存の ../pages/12-pdfjs-viewer.html を最初はそのまま使ったが、あのページは実 PDF を
+     <embed> しており、実機ではスキャンが一度も開始しなかった（2 回クリックしても
+     「スキャンをクリック…」のまま・popup にエラーは出ない）。切り分けのためこちらは
+     PDF を「参照する」だけで「描画しない」ページにしてある。12-pdfjs 側の症状は §E.4 に残した。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>viewer-embedded — ベンチマーク</title></head>
+<body>
+  <h1>ビューアで開く資料</h1>
+  <p><a href="pdfjs/web/viewer.html?file=..%2Ffiles%2Fsample-1.pdf">PDF.js ビューアで開く</a></p>
+  <embed src="../files/sample-2.pdf#zoom=auto" type="application/pdf" width="10" height="10">
+  <object data="../files/sample.docx" type="application/vnd.openxmlformats-officedocument.wordprocessingml.document" width="10" height="10">
+    代替テキスト
+  </object>
+</body></html>

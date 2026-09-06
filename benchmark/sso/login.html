@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- 認証画面。ファイルとして保存してはいけない（SAML hidden + password 欄）。 -->
+<html lang="ja"><head><meta charset="utf-8"><title>サインイン</title></head>
+<body>
+  <form method="post" action="https://idp.example.edu/idp/SSO">
+    <input type="hidden" name="SAMLRequest" value="PHNhbWxwOkF1dGhuUmVxdWVzdA==">
+    <label>ID <input type="text" name="j_username"></label>
+    <label>パスワード <input type="password" name="j_password"></label>
+    <button type="submit">サインイン</button>
+  </form>
+</body></html>

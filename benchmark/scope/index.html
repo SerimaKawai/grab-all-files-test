@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+  型: crawl-scope-multi-host — クロールスコープ（別 registrable 分散・www/CDN・http→https 昇格禁止）
+  ベンチマーク期待値（depth=1 で走らせる）: 拾えるべきファイル 3 件
+    ../../files/sample-1.pdf              入口ページ
+    ../../files/sample-2.pdf              sub.html（同一フォルダ＝追従してよいナビ）
+    https://cdn.example.gov/notice.pdf    別ホストの「ファイル」（取得は別ホストでも許可）
+  拾ってはいけないもの: 2 件
+    ../outside-scope.html の中の ../../files/sample.7z   ← 開始ページのフォルダ外＝ナビ追従しない
+    https://other.example.org/list.html の中身            ← 別 registrable のナビは追わない
+  機構: ファイル取得（別ホスト許可）とナビ追従（同一サイト限定）で境界判定を分ける。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>crawl-scope — ベンチマーク</title></head>
+<body>
+  <h1>お知らせ</h1>
+  <ul>
+    <li><a href="../../files/sample-1.pdf">告示.pdf</a></li>
+    <li><a href="sub.html">続きのページ（同一フォルダ）</a></li>
+    <li><a href="https://cdn.example.gov/notice.pdf">CDN 配信の告示.pdf（別ホストのファイル）</a></li>
+    <li><a href="../outside-scope.html">フォルダ外のページ（追従しない）</a></li>
+    <li><a href="https://other.example.org/list.html">別 registrable の一覧（追従しない）</a></li>
+  </ul>
+</body></html>

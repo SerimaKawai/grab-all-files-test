@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  型: frameset-portal — frameset / 多層 iframe の SSO ゲートウェイポータル
+  ベンチマーク期待値: 拾えるべきファイル 3 件
+    ../files/sample-1.pdf   (最上位フレームセットの nav フレーム内)
+    ../files/sample.docx    (body フレーム内)
+    ../files/sample.xlsx    (body フレーム内の入れ子 iframe 内)
+  拾ってはいけないもの: なし（フレーム内 nav の index.html はページであってファイルではない）
+  機構: 全フレームへのスクリプト注入とフレーム単位の収集の合流。frame0 だけを見ると 0 件になる。
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>frameset-portal — ベンチマーク</title></head>
+<frameset rows="80,*">
+  <frame name="nav" src="frameset-portal-nav.html">
+  <frame name="body" src="frameset-portal-body.html">
+  <noframes><body><p>フレーム非対応。<a href="frameset-portal-body.html">本体</a></p></body></noframes>
+</frameset>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  型: shadow-dom-web-components — Shadow DOM / Web Components UI
+  ベンチマーク期待値: 拾えるべきファイル 3 件
+    ../files/sample-1.pdf   open shadow root の中
+    ../files/sample-2.pdf   declarative shadow DOM (<template shadowrootmode=open>) の中
+    ../files/sample.docx    closed shadow root の中（拡張 API で開く経路が要る＝落ちやすい）
+  拾ってはいけないもの: なし
+-->
+<html lang="ja">
+<head><meta charset="utf-8"><title>shadow-dom — ベンチマーク</title></head>
+<body>
+  <h1>Shadow DOM の中のリンク</h1>
+  <open-list></open-list>
+  <div id="declarative">
+    <template shadowrootmode="open">
+      <a href="../files/sample-2.pdf">宣言的 Shadow DOM の資料</a>
+    </template>
+  </div>
+  <closed-list></closed-list>
+  <script>
+    customElements.define('open-list', class extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'open' }).innerHTML =
+          '<a href="../files/sample-1.pdf">open shadow の資料</a>';
+      }
+    });
+    customElements.define('closed-list', class extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'closed' }).innerHTML =
+          '<a href="../files/sample.docx">closed shadow の資料</a>';
+      }
+    });
+  </script>
+</body></html>

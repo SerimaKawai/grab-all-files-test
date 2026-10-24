@@ -15,7 +15,7 @@ Google Chrome™ / Microsoft Edge™ 拡張機能「ファイル一括ダウン�
 | インラインスクリプト | **8 種の PDF キー** + **11 種の画像キー** + JSON-LD + PDF.js viewer URL | 05, 12 |
 | フォーム | POST + `<button>ダウンロード/Download/下载/下載</button>`, hidden input、除外（password/multipart） | 06 |
 | 動的読み込み | `blob:` URL, `fetch`, XHR, `URL.createObjectURL` 監視 | 07 |
-| URL 推定 | クラウドストレージ (S3/R2/B2/Azure/GCS/Wasabi/DO), LMS (Moodle/Canvas/Blackboard/Liferay), 文書ホスティング (Issuu/Scribd/RG/Academia/SlideShare/DocuSign), `?response-content-type=application/pdf` 等 | 08, 12 |
+| URL 推定 | クラウドストレージ (S3/R2/B2/Azure/GCS/Wasabi/DO), LMS (Moodle/Canvas/Blackboard/Liferay), 文書ホスティング (Issuu/Scribd/RG/Academia/SlideShare/DocuSign) の読むページは検出しない対照（2026-10-24〜）, `?response-content-type=application/pdf` 等 | 08, 12 |
 | プラットフォーム特化 | Gmail (`download_url` / `disp=safe→attd`), Yahoo!メール (`li[data-cy]` / thumbnail), Outlook (`role="option"` / blob:), **Salesforce Experience Cloud**（`.filerow` + `069` ContentDocument / `068` サムネ versionId → `sfc/servlet.shepherd/` URL 合成） | 11 |
 | マジックバイト | %PDF, PK, .PNG, JPEG/GIF/WebP/WAV/AVI/MP4/Ogg/FLAC/MP3/RAR/7z/gz/BMP/BZ2/XZ/EXE/ASF | 14 |
 | CSS | inline style, computed `backgroundImage` / `borderImageSource` / `listStyleImage`, `image-set()` のみ（**`@font-face` / `cursor` / `::before content:url()` は非検出**）。`::before content` の **種別ラベル**は `gafPseudoText` でファイル名へ折り込み | 02, 15 |

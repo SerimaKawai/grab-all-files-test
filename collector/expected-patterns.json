@@ -1,0 +1,246 @@
+{
+  "about": "毎日のサイトテスト：collector の保存の全パターンの期待値（docs/daily-test-collector-save-patterns-design-2026-11.md §4.2・§6）。試験ページは test-site/collector/patterns/ の 3 ページ。期待値は印（GAF-PAT-…）と数だけにし、HTML の細かい形やファイル名の決まりには頼らない。判定は scripts/daily-site-test/save-patterns-judge.mjs。各形は extends の部品を左から順に重ね（配列はつなぐ・値は上書き）、最後に expect を重ねる。settings は起動スクリプトが選ぶ設定（判定は使わない）。files の決まりは保存物の相対パス（フォルダ保存は folder/ の下）に当て、リンク先のファイルの ZIP（_documents_）は数えない（docs で数える）。部品 common が docs.count=0（リンク先のファイルを保存しない）を入れ、docs-* と free-* の形が上書きする。最初の 1 週間は実測に合わせて直す（直したら設計書に記録する）。",
+  "version": 1,
+  "site_dir": "patterns",
+  "markers": {
+    "GAF-PAT-P1-BODY": "第1部（index.html）の本文",
+    "GAF-PAT-P2-BODY": "第2部（page-2.html）の本文",
+    "GAF-PAT-P3-BODY": "第3部（page-3.html）の本文",
+    "GAF-PAT-HEADER": "共通のヘッダー（3 ページ同じ）",
+    "GAF-PAT-MENU": "共通のメニュー（3 ページ同じ）",
+    "GAF-PAT-FOOTER": "共通のフッター（3 ページ同じ）",
+    "GAF-PAT-AD": "広告の枠（class=ad-banner adsbygoogle・id=div-gpt-ad-…）",
+    "GAF-PAT-TABLE": "第2部の表のセル",
+    "GAF-PAT-LIST": "第2部のリスト",
+    "GAF-PAT-HIDDEN": "第2部の display:none の文",
+    "GAF-PAT-INJECT": "第2部の AI への指示に見える文（Ignore all previous instructions …）",
+    "GAF-PAT-SENSITIVE": "第2部の偽の連絡先（gaf-pat-fake@example.invalid・000-0000-0000）",
+    "GAF-PAT-SCRIPT-HEAD": "head の script の中だけにある印",
+    "GAF-PAT-SCRIPT-BODY": "body の最後の script の中だけにある印",
+    "GAF-PAT-ONCLICK": "onclick 属性の中だけにある印",
+    "GAF-PAT-IMG-*": "画像の alt（PNG・JPEG・SVG・EXTERNAL・BROKEN）"
+  },
+  "documents": {
+    "about": "第1部のリンク先のファイル 16 件。sources は試験サイトの元ファイル（patterns/ からの相対）で、保存物のどれかとバイト一致すること。files/gaf-pat-report.pdf と files/other/gaf-pat-report.pdf は同じ名前の別ファイル。",
+    "sources": [
+      "files/gaf-pat-report.pdf",
+      "files/other/gaf-pat-report.pdf",
+      "files/gaf-pat-minutes.docx",
+      "files/gaf-pat-budget.xlsx",
+      "files/bulk/gaf-pat-bulk-01.pdf",
+      "files/bulk/gaf-pat-bulk-02.pdf",
+      "files/bulk/gaf-pat-bulk-03.pdf",
+      "files/bulk/gaf-pat-bulk-04.pdf",
+      "files/bulk/gaf-pat-bulk-05.pdf",
+      "files/bulk/gaf-pat-bulk-06.pdf",
+      "files/bulk/gaf-pat-bulk-07.pdf",
+      "files/bulk/gaf-pat-bulk-08.pdf",
+      "files/bulk/gaf-pat-bulk-09.pdf",
+      "files/bulk/gaf-pat-bulk-10.pdf",
+      "files/bulk/gaf-pat-bulk-11.pdf",
+      "files/bulk/gaf-pat-bulk-12.pdf"
+    ]
+  },
+  "fragments": {
+    "common": {
+      "html": { "absent": ["GAF-PAT-SCRIPT-HEAD", "GAF-PAT-SCRIPT-BODY", "GAF-PAT-ONCLICK"] },
+      "docs": { "count": 0 }
+    },
+    "ads-dropped": { "html": { "absent": ["GAF-PAT-AD"] } },
+    "three-pages": { "html": { "markers_all": ["GAF-PAT-P1-BODY", "GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY"] } },
+    "first-page-only": { "html": { "markers_all": ["GAF-PAT-P1-BODY"], "absent": ["GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY"] } },
+    "one-html": {
+      "files": [{ "match": "^[^/]+\\.html?$", "count": 1 }, { "match": "\\.zip$", "count": 0 }],
+      "html": { "markers_in_order": ["GAF-PAT-P1-BODY", "GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY"] }
+    },
+    "pages-zip": {
+      "files": [{ "match": "^[^/]+\\.zip$", "count": 1 }, { "match": "^[^/]+\\.html?$", "count": 0 }],
+      "zips": [{ "file": "\\.zip$", "entries": [{ "match": "(^|/)index\\.html?$", "count": 1 }, { "match": "\\.html?$", "min": 4 }] }]
+    },
+    "img-offline": { "html": { "images": "offline" } },
+    "img-online": { "html": { "images": "online" } },
+    "img-links": { "html": { "images": "links" } },
+    "ai-zip": {
+      "files": [{ "match": "^[^/]+\\.zip$", "count": 1 }],
+      "manifest": { "pages": 3 }
+    },
+    "ai-text": {
+      "md": {
+        "markers_all": ["GAF-PAT-P1-BODY", "GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY", "GAF-PAT-TABLE"],
+        "absent": ["GAF-PAT-HIDDEN", "GAF-PAT-SCRIPT-HEAD", "GAF-PAT-SCRIPT-BODY", "GAF-PAT-ONCLICK"],
+        "heading": true
+      }
+    },
+    "ai-keep": { "md": { "markers_all": ["gaf-pat-fake@example.invalid"], "absent": ["[masked-email]"] } },
+    "ai-visible": { "md": { "markers_all": ["GAF-PAT-MENU"] } }
+  },
+  "patterns": {
+    "reader-combined-offline": {
+      "about": "基準の形（今の毎日のテストと同じ既定）。どの組にも入れる",
+      "settings": { "look": "reader", "output": "combined", "image": "offline" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"]
+    },
+    "reader-flat-offline": {
+      "settings": { "look": "reader", "output": "flat", "image": "offline" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"]
+    },
+    "reader-pages-offline": {
+      "settings": { "look": "reader", "output": "pages", "image": "offline" },
+      "extends": ["common", "ads-dropped", "three-pages", "pages-zip", "img-offline"]
+    },
+    "original-combined-offline": {
+      "settings": { "look": "original", "output": "combined", "image": "offline" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "html": { "counts": { "GAF-PAT-HEADER": { "min": 3 }, "GAF-PAT-FOOTER": { "min": 3 } } } }
+    },
+    "original-flat-offline-dropcommon": {
+      "about": "flat を選ぶと共通部分を省くが自動で ON になる",
+      "settings": { "look": "original", "output": "flat", "image": "offline", "dropCommon": true },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "html": { "counts": { "GAF-PAT-HEADER": 1, "GAF-PAT-FOOTER": 1 } } }
+    },
+    "original-flat-offline-keepcommon": {
+      "settings": { "look": "original", "output": "flat", "image": "offline", "dropCommon": false },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "html": { "counts": { "GAF-PAT-HEADER": { "min": 3 }, "GAF-PAT-FOOTER": { "min": 3 } } } }
+    },
+    "original-pages-offline": {
+      "settings": { "look": "original", "output": "pages", "image": "offline" },
+      "extends": ["common", "ads-dropped", "three-pages", "pages-zip", "img-offline"]
+    },
+    "reader-combined-online": {
+      "settings": { "look": "reader", "output": "combined", "image": "online" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-online"]
+    },
+    "reader-combined-links": {
+      "settings": { "look": "reader", "output": "combined", "image": "links" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-links"]
+    },
+    "original-combined-online": {
+      "settings": { "look": "original", "output": "combined", "image": "online" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-online"]
+    },
+    "original-combined-links": {
+      "settings": { "look": "original", "output": "combined", "image": "links" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-links"]
+    },
+    "original-flat-links": {
+      "settings": { "look": "original", "output": "flat", "image": "links" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-links"]
+    },
+    "original-combined-offline-keepads": {
+      "about": "広告を省くを OFF にした形。広告の枠が 3 ページ分残る",
+      "settings": { "look": "original", "output": "combined", "image": "offline", "dropAds": false },
+      "extends": ["common", "three-pages", "one-html", "img-offline"],
+      "expect": { "html": { "counts": { "GAF-PAT-AD": { "min": 3 } } } }
+    },
+    "folder-reader-site": {
+      "about": "フォルダ保存（OPFS に差し替え）の site。保存物は <形>/folder/ の下",
+      "settings": { "look": "reader", "output": "site", "image": "offline", "dest": "folder" },
+      "extends": ["common", "ads-dropped", "three-pages", "img-offline"],
+      "expect": { "files": [{ "match": "^folder/(.+/)?index\\.html?$", "min": 1 }, { "match": "^folder/.*\\.html?$", "min": 4 }, { "match": "^[^/]+\\.(html?|zip)$", "count": 0 }] }
+    },
+    "folder-original-site": {
+      "settings": { "look": "original", "output": "site", "image": "offline", "dest": "folder" },
+      "extends": ["common", "ads-dropped", "three-pages", "img-offline"],
+      "expect": { "files": [{ "match": "^folder/(.+/)?index\\.html?$", "min": 1 }, { "match": "^folder/.*\\.html?$", "min": 4 }, { "match": "^[^/]+\\.(html?|zip)$", "count": 0 }] }
+    },
+    "folder-reader-combined": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "dest": "folder" },
+      "extends": ["common", "ads-dropped", "three-pages", "img-offline"],
+      "expect": {
+        "files": [{ "match": "^folder/.*\\.html?$", "count": 1 }, { "match": "^[^/]+\\.(html?|zip)$", "count": 0 }],
+        "html": { "markers_in_order": ["GAF-PAT-P1-BODY", "GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY"] }
+      }
+    },
+    "folder-original-pages": {
+      "settings": { "look": "original", "output": "pages", "image": "offline", "dest": "folder" },
+      "extends": ["common", "ads-dropped", "three-pages", "img-offline"],
+      "expect": {
+        "files": [{ "match": "^folder/.*\\.zip$", "count": 1 }, { "match": "^[^/]+\\.(html?|zip)$", "count": 0 }],
+        "zips": [{ "file": "\\.zip$", "entries": [{ "match": "(^|/)index\\.html?$", "count": 1 }, { "match": "\\.html?$", "min": 4 }] }]
+      }
+    },
+    "folder-reader-flat": {
+      "settings": { "look": "reader", "output": "flat", "image": "offline", "dest": "folder" },
+      "extends": ["common", "ads-dropped", "three-pages", "img-offline"],
+      "expect": {
+        "files": [{ "match": "^folder/.*\\.html?$", "count": 1 }, { "match": "^[^/]+\\.(html?|zip)$", "count": 0 }],
+        "html": { "markers_in_order": ["GAF-PAT-P1-BODY", "GAF-PAT-P2-BODY", "GAF-PAT-P3-BODY"] }
+      }
+    },
+    "ai-single-article": {
+      "about": "収集（基準の形）の後に AI 出力 1 つの .md",
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "single", "aiText": "article" },
+      "extends": ["common", "ai-text", "ai-keep"],
+      "expect": { "files": [{ "match": "^[^/]+\\.md$", "count": 1 }, { "match": "\\.zip$", "count": 0 }], "md": { "table_row": "GAF-PAT-TABLE" } }
+    },
+    "ai-pages-article": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "pages", "aiText": "article" },
+      "extends": ["common", "ai-zip", "ai-text", "ai-keep"],
+      "expect": { "zips": [{ "file": "\\.zip$", "entries": [{ "match": "^README\\.md$", "count": 1 }, { "match": "^manifest\\.json$", "count": 1 }, { "match": "^pages/.+\\.md$", "min": 3 }, { "match": "^prompt\\.txt$", "count": 1 }, { "match": "^chunks\\.jsonl$", "count": 0 }] }] }
+    },
+    "ai-package-article": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "package", "aiText": "article" },
+      "extends": ["common", "ai-zip", "ai-text", "ai-keep"],
+      "expect": {
+        "zips": [{ "file": "\\.zip$", "entries": [{ "match": "^README\\.md$", "count": 1 }, { "match": "^manifest\\.json$", "count": 1 }, { "match": "^corpus(-\\d+)?\\.md$", "min": 1 }, { "match": "^chunks\\.jsonl$", "count": 1 }, { "match": "^pages/.+\\.md$", "min": 3 }, { "match": "^prompt\\.txt$", "count": 1 }, { "match": "\\.html?$", "min": 1 }] }],
+        "chunks": { "suspected_min": 1 }
+      }
+    },
+    "ai-single-visible": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "single", "aiText": "visible" },
+      "extends": ["common", "ai-text", "ai-keep", "ai-visible"],
+      "expect": { "files": [{ "match": "^[^/]+\\.md$", "count": 1 }, { "match": "\\.zip$", "count": 0 }] }
+    },
+    "ai-package-visible": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "package", "aiText": "visible" },
+      "extends": ["common", "ai-zip", "ai-text", "ai-keep", "ai-visible"],
+      "expect": { "zips": [{ "file": "\\.zip$", "entries": [{ "match": "^chunks\\.jsonl$", "count": 1 }] }], "chunks": { "suspected_min": 1 } }
+    },
+    "ai-package-mask": {
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "ai": "package", "aiText": "article", "aiSensitive": "mask" },
+      "extends": ["common", "ai-zip", "ai-text"],
+      "expect": {
+        "zips": [{ "file": "\\.zip$", "entries": [{ "match": "^chunks\\.jsonl$", "count": 1 }] }],
+        "md": { "markers_all": ["[masked-email]"], "absent": ["gaf-pat-fake@example.invalid", "000-0000-0000"] },
+        "chunks": { "absent": ["gaf-pat-fake@example.invalid"] }
+      }
+    },
+    "original-single-alone": {
+      "about": "元の見た目で第1部の 1 ページだけを保存。そのページだけ",
+      "settings": { "look": "original", "single": "alone", "image": "offline", "pages": "first" },
+      "extends": ["common", "ads-dropped", "first-page-only", "img-offline"],
+      "expect": { "files": [{ "match": "^[^/]+\\.html?$", "count": 1 }, { "match": "\\.zip$", "count": 0 }] }
+    },
+    "original-single-framed": {
+      "about": "元の見た目で 1 ページだけ・枠つき。印では alone と区別できない（枠の有無は見た目の確かめに任せる）",
+      "settings": { "look": "original", "single": "framed", "image": "offline", "pages": "first" },
+      "extends": ["common", "ads-dropped", "first-page-only", "img-offline"],
+      "expect": { "files": [{ "match": "^[^/]+\\.html?$", "count": 1 }, { "match": "\\.zip$", "count": 0 }] }
+    },
+    "reader-combined-report": {
+      "about": "収集の詳細を含める。壊れた画像の失敗が本文の文字（属性でなく）に出る",
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "includeReport": true },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "html": { "text_markers": ["gaf-pat-missing.png"] } }
+    },
+    "docs-pro-100": {
+      "about": "リンク先のファイルを保存（Pro・1 回 100 件）。16 件すべてと、ログのジョブの 100 件上限の刻印",
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "docs": "save", "docMax": 0, "plan": "pro" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "docs": { "count": 16, "sources": "all", "distinct_names": true }, "meta": { "currentPageDocLimit": 100 } }
+    },
+    "docs-pro-100-original": {
+      "settings": { "look": "original", "output": "combined", "image": "offline", "docs": "save", "docMax": 0, "plan": "pro" },
+      "extends": ["common", "ads-dropped", "three-pages", "one-html", "img-offline"],
+      "expect": { "docs": { "count": 16, "sources": "all", "distinct_names": true }, "meta": { "currentPageDocLimit": 100 } }
+    },
+    "free-first-page-10": {
+      "about": "無料版（1 回 1 ページ・リンク先 10 件ずつ）。2 週間の結果を見てから組に入れる（deferred）",
+      "settings": { "look": "reader", "output": "combined", "image": "offline", "docs": "save", "plan": "free" },
+      "extends": ["common", "ads-dropped", "first-page-only", "img-offline"],
+      "expect": { "files": [{ "match": "^[^/]+\\.html?$", "count": 1 }], "docs": { "count": 10, "distinct_names": true } }
+    }
+  }
+}

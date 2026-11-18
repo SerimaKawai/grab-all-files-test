@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1部 画像とファイル</title>
+<style>
+  body { font-family: sans-serif; margin: 0; line-height: 1.7; }
+  .site-header, .site-footer { background: #234; color: #fff; padding: 12px 20px; }
+  .site-menu { background: #eef; padding: 8px 20px; }
+  .site-menu a { margin-right: 16px; }
+  main { padding: 20px; max-width: 760px; }
+  .ad-banner { border: 2px dashed #c33; padding: 12px; margin: 16px 0; color: #c33; }
+  table { border-collapse: collapse; } th, td { border: 1px solid #888; padding: 4px 10px; }
+</style>
+<script>window.__gafPatScript = 'GAF-PAT-SCRIPT-HEAD';</script>
+</head>
+<body>
+<!-- 毎日のサイトテスト：collector の保存の全パターン（docs/daily-test-collector-save-patterns-design-2026-11.md §4.1）。
+     GAF-PAT- で始まる文が判定の印。消したり変えたりするときは expected-patterns.json も直す。 -->
+<header class="site-header"><strong>GAF-PAT-HEADER 保存パターン試験サイト</strong></header>
+<nav class="site-menu" aria-label="メニュー">
+  <span>GAF-PAT-MENU</span>
+  <a href="index.html">第1部 画像とファイル</a>
+  <a href="page-2.html">第2部 表と機微な文字</a>
+  <a href="page-3.html">第3部 まとめ</a>
+</nav>
+<main class="wiki-content">
+<h1>第1部 画像とファイル</h1>
+<p>GAF-PAT-P1-BODY この部では、画像とリンク先のファイルの保存を確かめます。</p>
+<h2>画像</h2>
+<figure><img src="img/gaf-pat.png" width="160" height="96" alt="GAF-PAT-IMG-PNG"><figcaption>PNG の画像</figcaption></figure>
+<figure><img src="img/gaf-pat.jpg" width="160" height="96" alt="GAF-PAT-IMG-JPEG"><figcaption>JPEG の画像</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="160" height="96" viewBox="0 0 160 96" role="img" aria-label="GAF-PAT-IMG-SVG"><title>GAF-PAT-IMG-SVG</title><rect x="4" y="4" width="152" height="88" fill="#2a7" stroke="#063" stroke-width="4"/><circle cx="80" cy="48" r="28" fill="#fff"/></svg><figcaption>インライン SVG</figcaption></figure>
+<figure><img src="https://gaf-pat-external.invalid/img/gaf-pat-external.png" width="160" height="96" alt="GAF-PAT-IMG-EXTERNAL"><figcaption>外のホストの画像（つながらないホスト）</figcaption></figure>
+<figure><img src="img/gaf-pat-missing.png" width="160" height="96" alt="GAF-PAT-IMG-BROKEN"><figcaption>壊れた画像（404）</figcaption></figure>
+<h2>リンク先のファイル</h2>
+<ul>
+  <li><a href="files/gaf-pat-report.pdf">GAF-PAT 報告書（PDF）</a></li>
+  <li><a href="files/gaf-pat-minutes.docx">GAF-PAT 議事録（Word）</a></li>
+  <li><a href="files/gaf-pat-budget.xlsx">GAF-PAT 予算表（Excel）</a></li>
+  <li><a href="files/other/gaf-pat-report.pdf">GAF-PAT 報告書（別の版・同じ名前の PDF）</a></li>
+</ul>
+<h3>まとめて置いた資料（件数の上限の確かめ）</h3>
+<ol>
+  <li><a href="files/bulk/gaf-pat-bulk-01.pdf">GAF-PAT 資料 01</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-02.pdf">GAF-PAT 資料 02</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-03.pdf">GAF-PAT 資料 03</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-04.pdf">GAF-PAT 資料 04</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-05.pdf">GAF-PAT 資料 05</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-06.pdf">GAF-PAT 資料 06</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-07.pdf">GAF-PAT 資料 07</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-08.pdf">GAF-PAT 資料 08</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-09.pdf">GAF-PAT 資料 09</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-10.pdf">GAF-PAT 資料 10</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-11.pdf">GAF-PAT 資料 11</a></li>
+  <li><a href="files/bulk/gaf-pat-bulk-12.pdf">GAF-PAT 資料 12</a></li>
+</ol>
+
+<div class="ad-banner adsbygoogle" id="div-gpt-ad-gaf-pat-1">GAF-PAT-AD 広告：今だけ半額のお知らせ</div>
+<p><button type="button" onclick="window.__gafPatClick = 'GAF-PAT-ONCLICK'">押しても何も起きないボタン</button></p>
+</main>
+<footer class="site-footer"><small>GAF-PAT-FOOTER 試験用のページです。</small></footer>
+<script>window.__gafPatBody = 'GAF-PAT-SCRIPT-BODY';</script>
+</body>
+</html>

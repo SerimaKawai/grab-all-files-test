@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  型: infinite-scroll — スクロールすると一覧が増えるページ（無限スクロール・遅延読み込み）
+  毎日のサイトテストの「スクロールの確認」（scripts/daily-site-test/scroll-sites.json）が使う。
+  最初に DOM にあるのは 10 件だけ。ページの下端に近づくと 0.4 秒後に 10 件ずつ足し、50 件で止まる。
+  スクロールしなければファイルは 10 件・本文の項目も 10 件。最後までスクロールすれば 50 件ずつ。
+    ファイル: ../files/sample.<種類>（50 種類・すべて別のファイル）
+    本文の目印: 各項目の「GAF-SCROLL-ITEM-<番号>」（1〜50）
+  ?box=1 のときは、ページ全体ではなく高さ 600px の枠の中だけがスクロールする（枠の中のスクロールの確認）。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>infinite-scroll — ベンチマーク</title>
+<style>
+  body { font-family: sans-serif; margin: 0 auto; max-width: 760px; padding: 16px; line-height: 1.7; }
+  .item { border-bottom: 1px solid #ccc; padding: 24px 0; min-height: 180px; }
+  .item h2 { font-size: 18px; margin: 0 0 8px; }
+  #status { padding: 24px 0 400px; color: #666; }
+  body.box #feed { height: 600px; overflow-y: auto; border: 2px solid #888; padding: 0 12px; }
+  body.box #status { padding-bottom: 24px; }
+</style>
+</head>
+<body>
+  <h1>スクロールで増える資料一覧</h1>
+  <p>下へスクロールすると、次の 10 件を読み込みます（全 50 件）。</p>
+  <div id="feed">
+    <div id="rows"></div>
+    <div id="status">読み込み中…</div>
+  </div>
+  <script>
+    (function () {
+      var KINDS = ['pdf', 'doc', 'docx', 'docm', 'dotx', 'xls', 'xlsx', 'xlsm', 'xlsb', 'xltx',
+        'ppt', 'pptx', 'pptm', 'potx', 'pps', 'ppsx', 'odt', 'ods', 'odp', 'rtf',
+        'txt', 'csv', 'tsv', 'json', 'jsonl', 'xml', 'yaml', 'md', 'epub', 'mobi',
+        'zip', '7z', 'rar', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'png', 'jpg',
+        'gif', 'webp', 'bmp', 'tif', 'mp3', 'wav', 'flac', 'mp4', 'mov', 'psd'];
+      var STEP = 10;
+      var box = /[?&]box=1\b/.test(location.search);
+      if (box) document.body.classList.add('box');
+      var feed = document.getElementById('feed');
+      var rows = document.getElementById('rows');
+      var status = document.getElementById('status');
+      var shown = 0;
+      var loading = false;
+      function add() {
+        var end = Math.min(shown + STEP, KINDS.length);
+        for (var i = shown; i < end; i += 1) {
+          var n = i + 1;
+          var div = document.createElement('div');
+          div.className = 'item';
+          div.innerHTML = '<h2>資料 ' + n + '（' + KINDS[i].toUpperCase() + '）</h2>'
+            + '<p>GAF-SCROLL-ITEM-' + n + ' この項目はスクロールで読み込まれた ' + n + ' 件目の資料です。'
+            + '本文が保存されていれば、この目印が保存したページに残ります。</p>'
+            + '<p><a href="../files/sample.' + KINDS[i] + '">資料 ' + n + ' をダウンロード（' + KINDS[i] + '）</a></p>';
+          rows.appendChild(div);
+        }
+        shown = end;
+        status.textContent = shown >= KINDS.length ? 'すべて表示しました（' + shown + ' 件）' : shown + ' / ' + KINDS.length + ' 件を表示中。下へスクロールすると続きを読み込みます。';
+      }
+      function nearEnd() {
+        if (box) return feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 300;
+        var doc = document.documentElement;
+        return (window.scrollY || doc.scrollTop) + window.innerHeight >= doc.scrollHeight - 300;
+      }
+      function check() {
+        if (loading || shown >= KINDS.length || !nearEnd()) return;
+        loading = true;
+        status.textContent = '読み込み中…';
+        setTimeout(function () { add(); loading = false; check(); }, 400);
+      }
+      add();
+      (box ? feed : window).addEventListener('scroll', check, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) check();
+        }, { root: box ? feed : null, rootMargin: '0px 0px 300px 0px' }).observe(status);
+      }
+    })();
+  </script>
+</body>
+</html>
